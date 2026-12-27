@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Ночная открытка ❄️</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; overflow: hidden; }
+
+  body {
+    background: linear-gradient(
+      to bottom,
+      #0a0e2a 0%, #14204a 35%, #1e3a5f 65%, #2c5282 85%, #4a7ba7 100%
+    );
+    position: relative;
+    font-family: 'Segoe UI', sans-serif;
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+
+  .stars {
+    position: absolute; inset: 0;
+    background-image:
+      radial-gradient(1.5px 1.5px at 20% 15%, #fff, transparent),
+      radial-gradient(1px 1px at 40% 30%, #fff, transparent),
+      radial-gradient(1.5px 1.5px at 60% 10%, #fff, transparent),
+      radial-gradient(1px 1px at 80% 25%, #fff, transparent),
+      radial-gradient(1.5px 1.5px at 10% 40%, #fff, transparent),
+      radial-gradient(1px 1px at 75% 45%, #fff, transparent),
+      radial-gradient(2px 2px at 50% 55%, #fff, transparent),
+      radial-gradient(1px 1px at 30% 60%, #fff, transparent),
+      radial-gradient(1.5px 1.5px at 90% 15%, #fff, transparent),
+      radial-gradient(1px 1px at 15% 70%, #fff, transparent),
+      radial-gradient(1.5px 1.5px at 65% 75%, #fff, transparent),
+      radial-gradient(1px 1px at 85% 65%, #fff, transparent);
+    animation: twinkle 4s infinite ease-in-out;
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.9; }
+    50% { opacity: 0.4; }
+  }
+
+  .moon {
+    position: absolute;
+    top: 7%;
+    right: 7%;
+    width: clamp(70px, 18vw, 130px);
+    height: clamp(70px, 18vw, 130px);
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #fffef0, #f5e9c8 60%, #e8d5a0 100%);
+    box-shadow:
+      0 0 30px 8px rgba(255, 245, 200, 0.5),
+      0 0 80px 30px rgba(255, 245, 200, 0.25),
+      0 0 160px 60px rgba(255, 245, 200, 0.12);
+    z-index: 2;
+    animation: moonGlow 6s ease-in-out infinite;
+  }
+  @keyframes moonGlow {
+    0%, 100% {
+      box-shadow:
+        0 0 30px 8px rgba(255, 245, 200, 0.5),
+        0 0 80px 30px rgba(255, 245, 200, 0.25),
+        0 0 160px 60px rgba(255, 245, 200, 0.12);
+    }
+    50% {
+      box-shadow:
+        0 0 40px 12px rgba(255, 245, 200, 0.65),
+        0 0 100px 40px rgba(255, 245, 200, 0.32),
+        0 0 190px 75px rgba(255, 245, 200, 0.16);
+    }
+  }
+
+  .crater {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(200, 180, 130, 0.35);
+  }
+  .c1 { width: 20%; height: 20%; top: 20%; left: 25%; }
+  .c2 { width: 12%; height: 12%; top: 28%; left: 62%; }
+  .c3 { width: 14%; height: 14%; top: 58%; left: 18%; }
+  .c4 { width: 10%; height: 10%; top: 62%; left: 55%; }
+
+  .snow-ground {
+    position: absolute; bottom: 0; left: 0;
+    width: 100%; height: 18%; z-index: 3;
+  }
+  .snow-ground::before,
+  .snow-ground::after {
+    content: '';
+    position: absolute; bottom: 0; left: -5%;
+    width: 110%; height: 100%;
+    background: linear-gradient(to top, #ffffff 0%, #e8f0fa 70%, transparent 100%);
+    border-radius: 50% 50% 0 0 / 40px 40px 0 0;
+  }
+  .snow-ground::before {
+    height: 85%;
+    border-radius: 60% 40% 0 0 / 60px 80px 0 0;
+    background: linear-gradient(to top, #ffffff, #dce8f5 80%, transparent);
+  }
+  .snow-ground::after {
+    height: 100%; left: 20%; width: 90%;
+    border-radius: 40% 60% 0 0 / 80px 50px 0 0;
+    background: linear-gradient(to top, #f8fcff, #cfe0f0 70%, transparent);
+    opacity: 0.85;
+  }
+
+  .tree {
+    position: absolute;
+    bottom: 12%;
+    left: 6%;
+    width: clamp(140px, 42vw, 220px);
+    height: clamp(205px, 62vw, 320px);
+    z-index: 5;
+    --star-w: clamp(12px, 3.5vw, 18px);
+    --star-h: clamp(19px, 5.5vw, 28px);
+  }
+
+  .tier {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: var(--bw);
+    height: var(--h);
+  }
+
+  .tier::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    width: 0; height: 0;
+    margin: 0 auto;
+    border-left: var(--w) solid transparent;
+    border-right: var(--w) solid transparent;
+    border-bottom: var(--h) solid var(--c);
+    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.3));
+  }
+
+  .tier-1 {
+    --w: clamp(34px, 10vw, 73px);
+    --bw: calc(var(--w) * 2);
+    --h: clamp(56px, 16vw, 120px);
+    --c: #2f8f4e;
+    top: 0;
+  }
+  .tier-2 {
+    --w: clamp(50px, 14.5vw, 105px);
+    --bw: calc(var(--w) * 2);
+    --h: clamp(68px, 20vw, 146px);
+    --c: #257a41;
+    top: 23%;
+  }
+  .tier-3 {
+    --w: clamp(66px, 19vw, 138px);
+    --bw: calc(var(--w) * 2);
+    --h: clamp(82px, 24vw, 173px);
+    --c: #1c6334;
+    top: 50%;
+  }
+
+  .trunk {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: clamp(16px, 5vw, 26px);
+    height: clamp(28px, 8vw, 45px);
+    background: linear-gradient(to right, #5a3a1e, #7a4f28, #5a3a1e);
+    border-radius: 3px;
+    z-index: -1;
+  }
+
+  .star {
+    position: absolute;
+    top: calc(var(--star-h) * -1 - 2px);
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0; height: 0;
+    border-left: var(--star-w) solid transparent;
+    border-right: var(--star-w) solid transparent;
+    border-bottom: var(--star-h) solid #ffd93b;
+    filter: drop-shadow(0 0 10px rgba(255, 217, 59, 0.9))
+            drop-shadow(0 0 20px rgba(255, 217, 59, 0.5));
+    z-index: 6;
+  }
+  .star::after {
+    content: '';
+    position: absolute;
+    top: calc(var(--star-h) * 0.35);
+    left: calc(var(--star-w) * -1);
+    width: 0; height: 0;
+    border-left: var(--star-w) solid transparent;
+    border-right: var(--star-w) solid transparent;
+    border-top: var(--star-h) solid #ffd93b;
+  }
+
+  .ball {
+    position: absolute;
+    width: clamp(10px, 3vw, 18px);
+    height: clamp(10px, 3vw, 18px);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(
+      circle at 30% 25%,
+      #ffffff 0%,
+      #ffffff 8%,
+      var(--c) 40%,
+      var(--c) 70%,
+      #000 130%
+    );
+    box-shadow:
+      0 0 8px rgba(255, 255, 255, 0.35),
+      inset -2px -2px 4px rgba(0, 0, 0, 0.35);
+    animation: ballShine 3s ease-in-out infinite;
+    z-index: 10;
+  }
+  .ball::before {
+    content: '';
+    position: absolute;
+    top: 15%; left: 22%;
+    width: 35%; height: 35%;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.85);
+    filter: blur(1px);
+  }
+  .ball::after {
+    content: '';
+    position: absolute;
+    top: -4px; left: 50%;
+    transform: translateX(-50%);
+    width: clamp(4px, 1.5vw, 6px);
+    height: clamp(4px, 1.5vw, 6px);
+    background: #d4af37;
+    border-radius: 2px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.4);
+  }
+  @keyframes ballShine {
+    0%, 100% { filter: brightness(1); }
+    50%      { filter: brightness(1.25); }
+  }
+
+  .ball.red    { --c: #e63946; }
+  .ball.gold   { --c: #ffd93b; }
+  .ball.blue   { --c: #4a9fe0; }
+  .ball.purple { --c: #b05fd8; }
+  .ball.green  { --c: #4fc46a; }
+  .ball.orange { --c: #ff8c2b; }
+  .ball.pink   { --c: #ff6fa5; }
+  .ball.teal   { --c: #2ec4b6; }
+
+  .tier-1 .ball:nth-child(1) { left: 50%; top: 30%; }
+  .tier-1 .ball:nth-child(2) { left: 35%; top: 55%; }
+  .tier-1 .ball:nth-child(3) { left: 65%; top: 55%; }
+  .tier-1 .ball:nth-child(4) { left: 25%; top: 85%; }
+  .tier-1 .ball:nth-child(5) { left: 50%; top: 85%; }
+  .tier-1 .ball:nth-child(6) { left: 75%; top: 85%; }
+
+  .tier-2 .ball:nth-child(1) { left: 40%; top: 40%; }
+  .tier-2 .ball:nth-child(2) { left: 60%; top: 40%; }
+  .tier-2 .ball:nth-child(3) { left: 25%; top: 68%; }
+  .tier-2 .ball:nth-child(4) { left: 75%; top: 68%; }
+  .tier-2 .ball:nth-child(5) { left: 50%; top: 65%; }
+  .tier-2 .ball:nth-child(6) { left: 15%; top: 88%; }
+  .tier-2 .ball:nth-child(7) { left: 40%; top: 88%; }
+  .tier-2 .ball:nth-child(8) { left: 60%; top: 90%; }
+  .tier-2 .ball:nth-child(9) { left: 85%; top: 90%; }
+
+  .tier-3 .ball:nth-child(1) { left: 28%; top: 60%; }
+  .tier-3 .ball:nth-child(2) { left: 72%; top: 60%; }
+  .tier-3 .ball:nth-child(3) { left: 50%; top: 70%; }
+  .tier-3 .ball:nth-child(4) { left: 18%; top: 80%; }
+  .tier-3 .ball:nth-child(5) { left: 82%; top: 80%; }
+  .tier-3 .ball:nth-child(6) { left: 35%; top: 90%; }
+  .tier-3 .ball:nth-child(7) { left: 65%; top: 90%; }
+  .tier-3 .ball:nth-child(8) { left: 40%; top: 45%; }
+  .tier-3 .ball:nth-child(9) { left: 60%; top: 45%; }
+
+  .ball:nth-child(odd)  { animation-delay: 0s; }
+  .ball:nth-child(even) { animation-delay: 1.5s; }
+  .ball:nth-child(3n)   { animation-delay: 0.7s; }
+  .ball:nth-child(5n)   { animation-delay: 2.2s; }
+
+  /* === ПОДАРОК — ФИОЛЕТОВЫЙ (для Вани и Алёны) === */
+  .gift {
+    position: absolute;
+    bottom: 13%;
+    left: calc(6% + clamp(140px, 42vw, 220px) + 30px);
+    width: clamp(60px, 18vw, 90px);
+    height: clamp(52px, 16vw, 78px);
+    z-index: 6;
+    cursor: pointer;
+    transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transform-origin: center bottom;
+    animation: giftIdle 2.2s ease-in-out infinite;
+
+    --box-main: #7b3fa0;
+    --box-dark: #5a2a7a;
+    --ribbon: #ffd93b;
+    --bow: #ffd93b;
+  }
+
+  @keyframes giftIdle {
+    0%, 100% { transform: scale(1) rotate(0deg); }
+    25%      { transform: scale(1.04) rotate(-2deg); }
+    50%      { transform: scale(1) rotate(0deg); }
+    75%      { transform: scale(1.04) rotate(2deg); }
+  }
+
+  .gift.opened { animation: giftWiggle 1.8s ease-in-out infinite; }
+
+  @keyframes giftWiggle {
+    0%, 100% { transform: scale(1.4) rotate(0deg); }
+    15%      { transform: scale(1.45) rotate(-2deg); }
+    30%      { transform: scale(1.38) rotate(2deg); }
+    45%      { transform: scale(1.45) rotate(-1.5deg); }
+    60%      { transform: scale(1.4) rotate(1deg); }
+    75%      { transform: scale(1.43) rotate(0deg); }
+  }
+
+  .gift.opened2 { animation: giftWiggleBig 1.8s ease-in-out infinite; }
+
+  @keyframes giftWiggleBig {
+    0%, 100% { transform: scale(2.1) rotate(0deg); }
+    15%      { transform: scale(2.18) rotate(-2deg); }
+    30%      { transform: scale(2.05) rotate(2deg); }
+    45%      { transform: scale(2.18) rotate(-1.5deg); }
+    60%      { transform: scale(2.1) rotate(1deg); }
+    75%      { transform: scale(2.14) rotate(0deg); }
+  }
+
+  .gift.exploded {
+    animation: giftExplode 0.4s ease-out forwards;
+    pointer-events: none;
+  }
+
+  @keyframes giftExplode {
+    0%   { transform: scale(2.1); opacity: 1; }
+    100% { transform: scale(0.1); opacity: 0; }
+  }
+
+  .gift-box {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 80%;
+    background: linear-gradient(135deg, var(--box-main) 0%, var(--box-dark) 100%);
+    border-radius: 4px;
+    box-shadow:
+      inset -4px -4px 8px rgba(0, 0, 0, 0.25),
+      inset 4px 4px 8px rgba(255, 255, 255, 0.15),
+      0 4px 10px rgba(0, 0, 0, 0.4);
+  }
+
+  .gift-lid {
+    position: absolute;
+    top: 0;
+    left: -5%;
+    width: 110%;
+    height: 22%;
+    background: linear-gradient(135deg, var(--box-main) 0%, var(--box-dark) 100%);
+    border-radius: 4px;
+    box-shadow:
+      inset -3px -3px 6px rgba(0, 0, 0, 0.2),
+      inset 3px 3px 6px rgba(255, 255, 255, 0.15),
+      0 2px 6px rgba(0, 0, 0, 0.35);
+  }
+
+  .gift-ribbon-v {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 14%;
+    height: 100%;
+    background: linear-gradient(to right,
+      var(--ribbon) 0%,
+      #ffffff 50%,
+      var(--ribbon) 100%);
+    box-shadow: 0 0 4px rgba(0, 0, 0, 0.2);
+  }
+
+  .gift-ribbon-h {
+    position: absolute;
+    top: 40%;
+    left: 0;
+    width: 100%;
+    height: 12%;
+    background: linear-gradient(to bottom,
+      var(--ribbon) 0%,
+      #ffffff 50%,
+      var(--ribbon) 100%);
+    box-shadow: 0 0 4px rgba(0, 0, 0, 0.2);
+  }
+
+  .gift-bow {
+    position: absolute;
+    top: -29%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 50%;
+    height: 30%;
+    z-index: 3;
+  }
+
+  .gift-bow::before,
+  .gift-bow::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 15%;
+    height: 100%;
+    border-radius: 50%;
+    background: transparent;
+    border: clamp(4px, 1.4vw, 7px) solid var(--bow);
+    box-shadow:
+      0 0 8px var(--bow),
+      inset 0 0 4px rgba(0, 0, 0, 0.2);
+  }
+  .gift-bow::before { left: 0; transform: translateY(-50%) rotate(-55deg); }
+  .gift-bow::after  { right: 0; transform: translateY(-50%) rotate(55deg); }
+
+  /* === САЛЮТ === */
+  .firework {
+    position: fixed;
+    width: 0;
+    height: 0;
+    z-index: 20;
+    pointer-events: none;
+    opacity: 0;
+    transition:
+      opacity 0.3s ease-out,
+      top 0.8s cubic-bezier(0.34, 1.56, 0.64, 1),
+      left 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .firework.active { opacity: 1; }
+
+  .firework span {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    animation: fireworkBurst 1.4s ease-out infinite;
+  }
+
+  .firework.active span { opacity: 1; }
+
+  .firework[data-fw="1"] { top: 20%; left: 25%; }
+  .firework[data-fw="2"] { top: 25%; left: 75%; }
+  .firework[data-fw="3"] { top: 55%; left: 15%; }
+  .firework[data-fw="4"] { top: 70%; left: 25%; }
+  .firework[data-fw="5"] { top: 65%; left: 75%; }
+  .firework[data-fw="6"] { top: 15%; left: 50%; }
+  .firework[data-fw="7"] { top: 85%; left: 50%; }
+
+  .firework.edge-1 { top: 10%; left: 8%; }
+  .firework.edge-2 { top: 10%; left: 92%; }
+  .firework.edge-3 { top: 50%; left: 5%; }
+  .firework.edge-4 { top: 50%; left: 95%; }
+  .firework.edge-5 { top: 90%; left: 8%; }
+  .firework.edge-6 { top: 90%; left: 92%; }
+  .firework.edge-7 { top: 8%;  left: 50%; }
+
+  @keyframes fireworkBurst {
+    0% {
+      transform: translate(-50%, -50%) translate(0, 0) scale(1.2);
+      opacity: 1;
+    }
+    100% {
+      transform: translate(-50%, -50%) translate(var(--tx), var(--ty)) scale(0.2);
+      opacity: 0;
+    }
+  }
+
+  /* === КОНВЕРТ === */
+  .envelope {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: clamp(100px, 28vw, 180px);
+    height: clamp(70px, 19vw, 125px);
+    transform: translate(-50%, -50%) scale(0.3);
+    opacity: 0;
+    z-index: 9;
+    pointer-events: none;
+    transition: opacity 0.6s ease-out, transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    cursor: pointer;
+  }
+
+  .envelope.show {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+    pointer-events: auto;
+  }
+
+  .envelope-body {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #ebe0cf 0%, #e0d4c2 100%);
+    border-radius: 4px;
+    box-shadow:
+      inset -3px -3px 6px rgba(0, 0, 0, 0.15),
+      inset 3px 3px 6px rgba(255, 255, 255, 0.4),
+      0 6px 14px rgba(0, 0, 0, 0.4);
+  }
+
+  .envelope-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 55%;
+    background: linear-gradient(135deg, #c9b79e 0%, #b8a488 100%);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    border-radius: 4px 4px 0 0;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    z-index: 4;
+    transform-origin: top center;
+    transition: transform 0.6s ease-in-out;
+  }
+
+  .envelope-seal {
+    position: absolute;
+    top: 42%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 30%;
+    height: 40%;
+    border-radius: 50%;
+    background: #803e38;
+    box-shadow:
+      0 0 10px rgba(128, 62, 56, 0.7),
+      inset -2px -2px 4px rgba(0, 0, 0, 0.3);
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.3s ease-out;
+  }
+
+  .envelope-seal::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 78%;
+    height: 78%;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #c14f45 0%, #b03f35 70%);
+    box-shadow: inset -1px -1px 3px rgba(0, 0, 0, 0.25);
+  }
+
+  .envelope-seal .snowflake-icon {
+    position: relative;
+    width: 60%;
+    height: 60%;
+    z-index: 1;
+    filter: drop-shadow(0 0 1px rgba(0, 0, 0, 0.3));
+  }
+
+  .envelope.open .envelope-flap { transform: rotateX(180deg); }
+  .envelope.open .envelope-seal { opacity: 0; }
+
+  /* === ПИСЬМО === */
+  .envelope-letter {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: 80%;
+    height: 90%;
+    transform: translate(-50%, -50%) scale(0.4);
+    opacity: 0;
+    z-index: 30;
+    pointer-events: none;
+    background: linear-gradient(135deg, #ebe0cf 0%, #e0d4c2 100%);
+    border-radius: 8px;
+    box-shadow:
+      0 20px 60px rgba(0, 0, 0, 0.5),
+      inset 0 0 0 2px rgba(128, 62, 56, 0.15);
+    transition:
+      width 0.8s cubic-bezier(0.34, 1.56, 0.64, 1),
+      height 0.8s cubic-bezier(0.34, 1.56, 0.64, 1),
+      border-radius 0.8s ease-out,
+      transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1),
+      opacity 0.5s ease-out;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4%;
+    overflow: hidden;
+  }
+
+  .envelope-letter.open {
+    width: 100vw;
+    height: 100vh;
+    border-radius: 0;
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .letter-text {
+    font-size: clamp(14px, 3.5vw, 22px);
+    font-weight: 600;
+    color: #803e38;
+    text-align: center;
+    line-height: 1.6;
+    letter-spacing: 0.5px;
+    max-width: 90%;
+    z-index: 2;
+    position: relative;
+  }
+
+  .letter-text .big {
+    display: block;
+    font-size: clamp(22px, 6vw, 42px);
+    margin-bottom: 0.6em;
+    color: #b03f35;
+    text-shadow: 0 2px 4px rgba(128, 62, 56, 0.15);
+  }
+
+  .letter-text .line { display: block; margin: 0.3em 0; }
+
+  .letter-text .sign {
+    margin-top: 0.8em;
+    font-style: italic;
+    font-size: 0.95em;
+    color: #a0524a;
+    letter-spacing: 0.3px;
+  }
+
+  .letter-decor {
+    position: absolute;
+    width: clamp(30px, 8vw, 60px);
+    height: clamp(30px, 8vw, 60px);
+    opacity: 0.25;
+    pointer-events: none;
+  }
+  .letter-decor.tl { top: 5%; left: 5%; }
+  .letter-decor.tr { top: 5%; right: 5%; transform: rotate(45deg); }
+  .letter-decor.bl { bottom: 5%; left: 5%; transform: rotate(-45deg); }
+  .letter-decor.br { bottom: 5%; right: 5%; transform: rotate(90deg); }
+
+  .envelope:not(.open)::after {
+    content: '👆 нажми';
+    position: absolute;
+    bottom: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: clamp(10px, 2.5vw, 13px);
+    color: rgba(255, 255, 255, 0.7);
+    white-space: nowrap;
+    animation: hintPulse 2s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  @keyframes hintPulse {
+    0%, 100% { opacity: 0.4; transform: translateX(-50%) translateY(0); }
+    50%      { opacity: 1;   transform: translateX(-50%) translateY(-3px); }
+  }
+
+  .snow {
+    position: absolute; inset: 0;
+    z-index: 4;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .snowflake {
+    position: absolute; top: -10px;
+    background: #fff; border-radius: 50%;
+    opacity: 0.9;
+    animation: fall linear infinite;
+    filter: blur(0.5px);
+    box-shadow: 0 0 4px rgba(255,255,255,0.8);
+  }
+
+  @keyframes fall {
+    0%   { transform: translateY(-10px) translateX(0) rotate(0deg); }
+    100% { transform: translateY(105vh) translateX(40px) rotate(360deg); }
+  }
+
+  @media (min-width: 600px) {
+    .tree { left: 8%; bottom: 12%; }
+    .snow-ground { height: 22%; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="stars"></div>
+
+  <div class="moon">
+    <span class="crater c1"></span>
+    <span class="crater c2"></span>
+    <span class="crater c3"></span>
+    <span class="crater c4"></span>
+  </div>
+
+  <div class="snow-ground"></div>
+
+  <div class="tree">
+    <div class="star"></div>
+
+    <div class="tier tier-3">
+      <div class="ball red"></div>
+      <div class="ball gold"></div>
+      <div class="ball blue"></div>
+      <div class="ball pink"></div>
+      <div class="ball green"></div>
+      <div class="ball orange"></div>
+      <div class="ball purple"></div>
+      <div class="ball teal"></div>
+      <div class="ball red"></div>
+    </div>
+
+    <div class="tier tier-2">
+      <div class="ball orange"></div>
+      <div class="ball blue"></div>
+      <div class="ball pink"></div>
+      <div class="ball gold"></div>
+      <div class="ball green"></div>
+      <div class="ball purple"></div>
+      <div class="ball teal"></div>
+      <div class="ball red"></div>
+      <div class="ball orange"></div>
+    </div>
+
+    <div class="tier tier-1">
+      <div class="ball red"></div>
+      <div class="ball gold"></div>
+      <div class="ball blue"></div>
+      <div class="ball pink"></div>
+      <div class="ball green"></div>
+      <div class="ball teal"></div>
+    </div>
+
+    <div class="trunk"></div>
+  </div>
+
+  <!-- ПОДАРОК ДЛЯ ВАНИ И АЛЁНЫ (фиолетовый) -->
+  <div class="gift">
+    <div class="gift-box"></div>
+    <div class="gift-lid"></div>
+    <div class="gift-ribbon-v"></div>
+    <div class="gift-ribbon-h"></div>
+    <div class="gift-bow"></div>
+  </div>
+
+  <div class="firework" data-fw="1"></div>
+  <div class="firework" data-fw="2"></div>
+  <div class="firework" data-fw="3"></div>
+  <div class="firework" data-fw="4"></div>
+  <div class="firework" data-fw="5"></div>
+  <div class="firework" data-fw="6"></div>
+  <div class="firework" data-fw="7"></div>
+
+  <div class="envelope" id="envelope">
+    <div class="envelope-body"></div>
+    <div class="envelope-flap"></div>
+    <div class="envelope-seal">
+      <svg class="snowflake-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <g stroke="#803e38" stroke-width="6" stroke-linecap="round" fill="none">
+          <line x1="50" y1="8"  x2="50" y2="92"/>
+          <line x1="14" y1="29" x2="86" y2="71"/>
+          <line x1="14" y1="71" x2="86" y2="29"/>
+        </g>
+        <g stroke="#803e38" stroke-width="4" stroke-linecap="round" fill="none">
+          <line x1="50" y1="16" x2="42" y2="24"/>
+          <line x1="50" y1="16" x2="58" y2="24"/>
+          <line x1="50" y1="84" x2="42" y2="76"/>
+          <line x1="50" y1="84" x2="58" y2="76"/>
+          <line x1="82" y1="33" x2="74" y2="41"/>
+          <line x1="82" y1="33" x2="74" y2="25"/>
+          <line x1="18" y1="67" x2="26" y2="59"/>
+          <line x1="18" y1="67" x2="26" y2="75"/>
+          <line x1="18" y1="33" x2="26" y2="25"/>
+          <line x1="18" y1="33" x2="26" y2="41"/>
+          <line x1="82" y1="67" x2="74" y2="75"/>
+          <line x1="82" y1="67" x2="74" y2="59"/>
+        </g>
+        <circle cx="50" cy="50" r="6" fill="#803e38"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="envelope-letter" id="letter">
+    <svg class="letter-decor tl" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <g stroke="#803e38" stroke-width="6" stroke-linecap="round" fill="none">
+        <line x1="50" y1="8" x2="50" y2="92"/>
+        <line x1="14" y1="29" x2="86" y2="71"/>
+        <line x1="14" y1="71" x2="86" y2="29"/>
+      </g>
+      <g stroke="#803e38" stroke-width="4" stroke-linecap="round" fill="none">
+        <line x1="50" y1="16" x2="42" y2="24"/>
+        <line x1="50" y1="16" x2="58" y2="24"/>
+        <line x1="50" y1="84" x2="42" y2="76"/>
+        <line x1="50" y1="84" x2="58" y2="76"/>
+        <line x1="82" y1="33" x2="74" y2="41"/>
+        <line x1="82" y1="33" x2="74" y2="25"/>
+        <line x1="18" y1="67" x2="26" y2="59"/>
+        <line x1="18" y1="67" x2="26" y2="75"/>
+        <line x1="18" y1="33" x2="26" y2="25"/>
+        <line x1="18" y1="33" x2="26" y2="41"/>
+        <line x1="82" y1="67" x2="74" y2="75"/>
+        <line x1="82" y1="67" x2="74" y2="59"/>
+      </g>
+      <circle cx="50" cy="50" r="6" fill="#803e38"/>
+    </svg>
+
+    <svg class="letter-decor tr" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <g stroke="#803e38" stroke-width="6" stroke-linecap="round" fill="none">
+        <line x1="50" y1="8" x2="50" y2="92"/>
+        <line x1="14" y1="29" x2="86" y2="71"/>
+        <line x1="14" y1="71" x2="86" y2="29"/>
+      </g>
+      <circle cx="50" cy="50" r="6" fill="#803e38"/>
+    </svg>
+
+    <svg class="letter-decor bl" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <g stroke="#803e38" stroke-width="6" stroke-linecap="round" fill="none">
+        <line x1="50" y1="8" x2="50" y2="92"/>
+        <line x1="14" y1="29" x2="86" y2="71"/>
+        <line x1="14" y1="71" x2="86" y2="29"/>
+      </g>
+      <circle cx="50" cy="50" r="6" fill="#803e38"/>
+    </svg>
+
+    <svg class="letter-decor br" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <g stroke="#803e38" stroke-width="6" stroke-linecap="round" fill="none">
+        <line x1="50" y1="8" x2="50" y2="92"/>
+        <line x1="14" y1="29" x2="86" y2="71"/>
+        <line x1="14" y1="71" x2="86" y2="29"/>
+      </g>
+      <circle cx="50" cy="50" r="6" fill="#803e38"/>
+    </svg>
+
+    <div class="letter-text">
+      <span class="big">🎄 С Новым годом! 🎄</span>
+      <span class="line">Поздравляю с Новым годом!</span>
+      <span class="line">Желаю тебе хорошего настроения,</span>
+      <span class="line">здоровья и удачи.</span>
+      <span class="line">Чтобы новый год стал лучше прошлого,</span>
+      <span class="line">друзья всегда были рядом,</span>
+      <span class="line">и много приятных и счастливых</span>
+      <span class="line">моментов в жизни.</span>
+      <span class="line">🥂 С праздником! 🎉</span>
+      <span class="line sign">Ване от Ромы</span>
+    </div>
+  </div>
+
+  <div class="snow" id="snow"></div>
+
+  <script>
+    const snowContainer = document.getElementById('snow');
+    const isMobile = window.innerWidth < 600;
+    const count = isMobile ? 45 : 80;
+
+    for (let i = 0; i < count; i++) {
+      const flake = document.createElement('div');
+      flake.classList.add('snowflake');
+      const size = Math.random() * 4 + 2;
+      const left = Math.random() * 100;
+      const duration = Math.random() * 8 + 6;
+      const delay = Math.random() * 10;
+      const opacity = Math.random() * 0.6 + 0.3;
+      flake.style.width = size + 'px';
+      flake.style.height = size + 'px';
+      flake.style.left = left + '%';
+      flake.style.animationDuration = duration + 's';
+      flake.style.animationDelay = '-' + delay + 's';
+      flake.style.opacity = opacity;
+      snowContainer.appendChild(flake);
+    }
+
+    const gift = document.querySelector('.gift');
+    const fireworkEls = document.querySelectorAll('.firework');
+    const envelope = document.getElementById('envelope');
+    const letter = document.getElementById('letter');
+    let giftClicks = 0;
+
+    const colors = ['#ffd93b', '#ff4d5a', '#4a9fe0', '#4fc46a', '#ff6fa5', '#2ec4b6', '#ff8c2b', '#b05fd8'];
+
+    fireworkEls.forEach((fw) => {
+      const count = 16;
+      for (let i = 0; i < count; i++) {
+        const p = document.createElement('span');
+        const angle = (i / count) * Math.PI * 2;
+        const distance = 60 + Math.random() * 60;
+        p.style.setProperty('--tx', Math.cos(angle) * distance + 'px');
+        p.style.setProperty('--ty', Math.sin(angle) * distance + 'px');
+        p.style.background = colors[i % colors.length];
+        p.style.width = (7 + Math.random() * 7) + 'px';
+        p.style.height = p.style.width;
+        p.style.boxShadow = `0 0 12px 3px ${colors[i % colors.length]}`;
+        p.style.animationDelay = (Math.random() * 0.4) + 's';
+        fw.appendChild(p);
+      }
+    });
+
+    gift.addEventListener('click', () => {
+      giftClicks++;
+
+      if (giftClicks === 1) {
+        gift.classList.add('opened');
+      } else if (giftClicks === 2) {
+        gift.classList.add('opened2');
+      } else if (giftClicks === 3) {
+        gift.classList.add('exploded');
+
+        fireworkEls.forEach((fw, idx) => {
+          setTimeout(() => {
+            fw.classList.add('active');
+          }, 350 + idx * 150);
+        });
+
+        setTimeout(() => {
+          envelope.classList.add('show');
+        }, 1400);
+      }
+    });
+
+    let envelopeOpened = false;
+
+    envelope.addEventListener('click', () => {
+      if (envelopeOpened) return;
+      if (!envelope.classList.contains('show')) return;
+      envelopeOpened = true;
+
+      envelope.classList.add('open');
+
+      fireworkEls.forEach((fw, idx) => {
+        fw.classList.add('edge-' + (idx + 1));
+      });
+
+      setTimeout(() => {
+        letter.classList.add('open');
+      }, 700);
+    });
+  </script>
+</body>
+</html>
